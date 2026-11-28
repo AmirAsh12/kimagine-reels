@@ -1,0 +1,75 @@
+name: Render Reel
+
+on:
+  repository_dispatch:
+    types: [render-reel]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-reel
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ffmpeg and Pillow
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install --quiet pillow
+
+      - name: Download photo
+        env:
+          IMAGE_URL: ${{ github.event.client_payload.image_url }}
+        run: |
+          case "$IMAGE_URL" in
+            https://amir-n8n.duckdns.org/webhook/kimagine-ig-photo*) ;;
+            *) echo "Unexpected image URL"; exit 1 ;;
+          esac
+          curl -fsSL "$IMAGE_URL" -o photo.jpg
+
+      - name: Render
+        env:
+          ROW_ID: ${{ github.event.client_payload.row_id }}
+          TITLE: ${{ github.event.client_payload.title }}
+        run: |
+          case "$ROW_ID" in ''|*[!0-9]*) echo "Bad row id"; exit 1 ;; esac
+          TRACKS=(music/*.mp3)
+          TRACK="${TRACKS[$(( ROW_ID % ${#TRACKS[@]} ))]}"
+          echo "Using $TRACK"
+          python3 render.py photo.jpg "$TRACK" "reels/reel-$ROW_ID.mp4" "${TITLE:-}"
+
+      - name: Save video
+        env:
+          ROW_ID: ${{ github.event.client_payload.row_id }}
+        run: |
+          git config user.name "kimagine-bot"
+          git config user.email "kimagine-bot@users.noreply.github.com"
+          git add "reels/reel-$ROW_ID.mp4"
+          git commit -m "Reel for post $ROW_ID"
+          git pull --rebase -q
+          git push -q
+
+      - name: Tell n8n the Reel is ready
+        env:
+          ROW_ID: ${{ github.event.client_payload.row_id }}
+        run: |
+          URL="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/reels/reel-$ROW_ID.mp4"
+          sleep 10
+          curl -fsS -X POST "https://amir-n8n.duckdns.org/webhook/kimagine-reel-ready" \
+            -H "Content-Type: application/json" \
+            -d "{\"row_id\": $ROW_ID, \"video_url\": \"$URL\"}"
+
+      - name: Tell n8n it failed
+        if: failure()
+        env:
+          ROW_ID: ${{ github.event.client_payload.row_id }}
+        run: |
+          curl -fsS -X POST "https://amir-n8n.duckdns.org/webhook/kimagine-reel-ready" \
+            -H "Content-Type: application/json" \
+            -d "{\"row_id\": \"${ROW_ID}\", \"error\": \"render failed\"}" || true
