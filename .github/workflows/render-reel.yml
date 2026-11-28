@@ -23,15 +23,23 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install --quiet pillow
 
-      - name: Download photo
+      - name: Download photos
         env:
+          IMAGE_URLS: ${{ toJSON(github.event.client_payload.image_urls) }}
           IMAGE_URL: ${{ github.event.client_payload.image_url }}
         run: |
-          case "$IMAGE_URL" in
-            https://amir-n8n.duckdns.org/webhook/kimagine-ig-photo*) ;;
-            *) echo "Unexpected image URL"; exit 1 ;;
-          esac
-          curl -fsSL "$IMAGE_URL" -o photo.jpg
+          mkdir -p in
+          if [ "$IMAGE_URLS" = "null" ] || [ -z "$IMAGE_URLS" ]; then IMAGE_URLS="[\"$IMAGE_URL\"]"; fi
+          i=0
+          for u in $(echo "$IMAGE_URLS" | jq -r '.[]' | head -n 6); do
+            case "$u" in
+              https://amir-n8n.duckdns.org/webhook/kimagine-ig-photo*) ;;
+              *) echo "Unexpected image URL"; exit 1 ;;
+            esac
+            i=$((i+1))
+            curl -fsSL "$u" -o "in/photo$i.jpg"
+          done
+          [ "$i" -gt 0 ] || { echo "No photos"; exit 1; }
 
       - name: Render
         env:
@@ -42,7 +50,7 @@ jobs:
           TRACKS=(music/*.mp3)
           TRACK="${TRACKS[$(( ROW_ID % ${#TRACKS[@]} ))]}"
           echo "Using $TRACK"
-          python3 render.py photo.jpg "$TRACK" "reels/reel-$ROW_ID.mp4" "${TITLE:-}"
+          python3 render.py "reels/reel-$ROW_ID.mp4" "$TRACK" "${TITLE:-}" $(ls in/photo*.jpg | sort -V)
 
       - name: Save video
         env:
