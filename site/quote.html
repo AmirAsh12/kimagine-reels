@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get a 3D Printing Quote | Kimagine, Leeds</title>
+<meta name="description" content="Get a quote for custom 3D printing in Leeds. Upload your drawing, photo or 3D file, add the size and details, and we'll reply with a price. UK delivery.">
+<link rel="canonical" href="https://kimagine.co.uk/quote">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kimagine">
+<meta property="og:title" content="Get a 3D Printing Quote | Kimagine">
+<meta property="og:description" content="Upload your drawing, photo or 3D file and get a price for custom 3D printing in Leeds.">
+<meta property="og:url" content="https://kimagine.co.uk/quote">
+<meta property="og:image" content="https://kimagine.co.uk/images/kimagine-3d-printing.jpg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--plate:#EEF0EC;--card:#FFFFFF;--ink:#15171C;--muted:#5A5F68;--line:#D5D9D2;--cobalt:#2340E6;--filament:#FF5A36;
+--display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--plate);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;
+background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:40px 40px;background-attachment:fixed}
+a{color:var(--cobalt)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--filament);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--plate) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:24px;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.logo svg{width:30px;height:30px}
+nav{display:flex;gap:22px;align-items:center}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+nav a:hover{color:var(--cobalt)}
+@media (max-width:720px){nav a.hide-sm{display:none}}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.intro{padding:48px 0 24px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end}
+.intro h1{font-family:var(--display);font-size:clamp(40px,6vw,68px);font-weight:800;letter-spacing:-.035em;line-height:1.02;margin:8px 0 14px}
+.intro h1 em{font-style:normal;color:var(--cobalt)}
+.intro p{color:var(--muted);font-size:19px;margin:0;max-width:44ch}
+.intro .tag{color:var(--filament)}
+.how{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:0;list-style:none;display:grid;gap:10px}
+.how li{display:flex;gap:12px;align-items:baseline;font-size:15.5px}
+.how b{font-family:var(--display);font-size:22px;color:var(--cobalt);min-width:18px}
+@media (max-width:860px){.intro{grid-template-columns:1fr;gap:20px}}
+form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:36px;margin:12px 0 64px;display:grid;gap:26px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:16px}
+legend{font-family:var(--display);font-size:24px;font-weight:700;margin-bottom:6px;padding:0}
+legend span{font-family:var(--mono);font-size:13px;color:var(--filament);margin-right:8px;vertical-align:middle}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(3,1fr) 110px;gap:12px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}form{padding:24px 18px}}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+label small{font-weight:400;color:var(--muted)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:#F8F9F6;border:1px solid var(--line);border-radius:10px;padding:11px 13px;width:100%}
+textarea{min-height:130px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--cobalt);background:#fff}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:26px;text-align:center;background:#F8F9F6;cursor:pointer;transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--cobalt);background:#F1F3FE}
+.drop strong{display:block;font-size:17px}
+.drop span{color:var(--muted);font-size:14px}
+.drop input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.files{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.files li{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#F8F9F6;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14.5px}
+.files button{background:none;border:0;color:var(--filament);font:inherit;font-size:14px;cursor:pointer;padding:2px 6px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.actions{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:14px 26px;border-radius:999px;font-size:16px;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--cobalt)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.note{color:var(--muted);font-size:14px;margin:0}
+.msg{border-radius:12px;padding:12px 16px;font-size:15px;display:none}
+.msg.err{display:block;background:#FFF0EC;border:1px solid #FFC7B8;color:#8A2A12}
+footer{border-top:1px solid var(--line);padding:20px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="/" aria-label="Kimagine home">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="20" width="24" height="4" rx="1" fill="#15171C"/><rect x="7" y="15" width="16" height="4" rx="1" fill="#2340E6"/><rect x="11" y="10" width="8" height="4" rx="1" fill="#FF5A36"/><rect x="13.5" y="3" width="3" height="6" rx="1" fill="#15171C"/></svg>
+      Kimagine
+    </a>
+    <nav aria-label="Main">
+      <a class="hide-sm" href="/#range">What we print</a>
+      <a class="hide-sm" href="/#shop">Shop</a>
+      <a href="/#how">How it works</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <div>
+      <span class="mono tag">Custom 3D printing · Leeds</span>
+      <h1>Get a <em>quote</em></h1>
+      <p>Tell us what you'd like printed. Upload a drawing, photo or 3D file, give us a rough size, and we'll email you a price.</p>
+    </div>
+    <ol class="how">
+      <li><b>1</b><span>Fill in the form and upload your files</span></li>
+      <li><b>2</b><span>We reply by email with a price and any questions</span></li>
+      <li><b>3</b><span>We print it in Leeds and post it UK-wide, or you collect</span></li>
+    </ol>
+  </section>
+
+  <form id="quote" novalidate>
+    <fieldset>
+      <legend><span>01</span>What would you like printed?</legend>
+      <label>Type of project
+        <select name="project_type" required>
+          <option value="">Choose one…</option>
+          <option>Kids' drawing turned into 3D</option>
+          <option>Personalised gift</option>
+          <option>Christmas or seasonal décor</option>
+          <option>Replacement part or repair</option>
+          <option>Architectural or scale model</option>
+          <option>Prototype or product design</option>
+          <option>Something else</option>
+        </select>
+      </label>
+      <label>Describe your idea
+        <small>What is it for, any details, colours or finish you'd like, anything we should know.</small>
+        <textarea name="description" required placeholder="e.g. My son drew a robot and we'd love it as a 15cm figure for his birthday, in bright colours."></textarea>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend><span>02</span>Size and quantity</legend>
+      <div class="grid4">
+        <label>Width<input name="width" inputmode="decimal" placeholder="e.g. 100"></label>
+        <label>Height<input name="height" inputmode="decimal" placeholder="e.g. 150"></label>
+        <label>Depth<input name="depth" inputmode="decimal" placeholder="e.g. 50"></label>
+        <label>Unit
+          <select name="unit"><option value="mm">mm</option><option value="cm">cm</option><option value="in">inches</option></select>
+        </label>
+      </div>
+      <p class="note">Not sure? A rough idea is fine, or leave it blank and tell us in the description.</p>
+      <div class="grid2">
+        <label>Quantity<input name="quantity" type="number" min="1" value="1"></label>
+        <label>Colour or material <small>(optional)</small><input name="colour" placeholder="e.g. Matt black, multi-colour, PETG"></label>
+      </div>
+      <label>When do you need it by? <small>(optional)</small><input name="needed_by" type="date"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend><span>03</span>Upload your files</legend>
+      <label class="drop" id="drop" for="files">
+        <strong>Drag files here or click to choose</strong>
+        <span>Drawings, photos, PDFs or 3D files (STL, OBJ, 3MF, STEP) · up to 5 files, 15 MB total</span>
+        <input id="files" type="file" multiple accept="image/*,.pdf,.stl,.obj,.3mf,.step,.stp,.svg,.dxf">
+      </label>
+      <ul class="files" id="fileList"></ul>
+    </fieldset>
+
+    <fieldset>
+      <legend><span>04</span>Your details</legend>
+      <div class="grid2">
+        <label>Name<input name="name" required autocomplete="name"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      </div>
+      <label>Phone <small>(optional)</small><input name="phone" type="tel" autocomplete="tel"></label>
+      <div class="hp" aria-hidden="true"><label>Company website<input name="company_website" tabindex="-1" autocomplete="off"></label></div>
+    </fieldset>
+
+    <div class="msg" id="msg" role="alert"></div>
+    <div class="actions">
+      <button class="btn" type="submit" id="send">Send my quote request</button>
+      <p class="note">No payment needed now. We only use your details to reply to this request.</p>
+    </div>
+  </form>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Kimagine · Custom 3D printing in Leeds, West Yorkshire · UK delivery</span>
+    <span>Prefer email? <a href="mailto:info@kimagine.co.uk">info@kimagine.co.uk</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var ENDPOINT = 'https://amir-n8n.duckdns.org/webhook/kimagine-quote';
+  var MAX_FILES = 5, MAX_BYTES = 15 * 1024 * 1024;
+  var form = document.getElementById('quote'), input = document.getElementById('files'),
+      drop = document.getElementById('drop'), list = document.getElementById('fileList'),
+      msg = document.getElementById('msg'), send = document.getElementById('send');
+  var chosen = [];
+
+  function size(b){ return b > 1048576 ? (b/1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b/1024)) + ' KB'; }
+  function showError(t){ msg.textContent = t; msg.className = 'msg err'; msg.scrollIntoView({behavior:'smooth', block:'center'}); }
+  function clearError(){ msg.className = 'msg'; msg.textContent = ''; }
+
+  function render(){
+    list.innerHTML = '';
+    chosen.forEach(function(f, i){
+      var li = document.createElement('li');
+      var name = document.createElement('span'); name.textContent = f.name + ' · ' + size(f.size);
+      var rm = document.createElement('button'); rm.type = 'button'; rm.textContent = 'Remove';
+      rm.setAttribute('aria-label', 'Remove ' + f.name);
+      rm.onclick = function(){ chosen.splice(i, 1); render(); };
+      li.appendChild(name); li.appendChild(rm); list.appendChild(li);
+    });
+  }
+  function add(files){
+    clearError();
+    for (var i = 0; i < files.length; i++) {
+      if (chosen.length >= MAX_FILES) { showError('You can upload up to ' + MAX_FILES + ' files. Email us at info@kimagine.co.uk if you have more.'); break; }
+      chosen.push(files[i]);
+    }
+    var total = chosen.reduce(function(s, f){ return s + f.size; }, 0);
+    if (total > MAX_BYTES) { showError('Those files add up to ' + size(total) + '. Please keep it under 15 MB, or email large files to info@kimagine.co.uk.'); }
+    render();
+  }
+  input.addEventListener('change', function(){ add(input.files); input.value = ''; });
+  ['dragenter','dragover'].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave','drop'].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function(e){ if (e.dataTransfer && e.dataTransfer.files) add(e.dataTransfer.files); });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault(); clearError();
+    var f = form.elements;
+    if (!f.project_type.value) return showError('Please choose the type of project.');
+    if (!f.description.value.trim()) return showError('Please describe what you would like printed.');
+    if (!f.name.value.trim()) return showError('Please add your name.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())) return showError('Please add a valid email address so we can reply.');
+    var total = chosen.reduce(function(s, x){ return s + x.size; }, 0);
+    if (total > MAX_BYTES) return showError('Your files are over 15 MB. Please remove some, or email large files to info@kimagine.co.uk.');
+
+    var data = new FormData(form);
+    chosen.forEach(function(file){ data.append('files', file, file.name); });
+    send.disabled = true; send.textContent = 'Sending…';
+    fetch(ENDPOINT, { method: 'POST', body: data })
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok || j.ok === false) throw new Error('fail'); }); })
+      .then(function(){ window.location.href = '/thank-you?type=quote'; })
+      .catch(function(){
+        send.disabled = false; send.textContent = 'Send my quote request';
+        showError('Sorry, something went wrong sending your request. Please try again, or email us at info@kimagine.co.uk.');
+      });
+  });
+})();
+</script>
+</body>
+</html>
