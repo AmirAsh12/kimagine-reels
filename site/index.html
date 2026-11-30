@@ -799,6 +799,38 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 @media (max-width:960px){.shop{grid-template-columns:1fr 1fr}.howto{grid-template-columns:1fr}}
 @media (max-width:600px){.shop{grid-template-columns:1fr}}
 </style>
+
+<style id="lx-hero">
+.lx{position:relative;color:#fff;background:#0b0a09 url(images/hero-bg.jpg) center/cover no-repeat;overflow:hidden;margin:0 0 8px}
+.lx::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 18%,rgba(240,190,90,.20),transparent 70%),linear-gradient(180deg,rgba(8,7,6,.55),rgba(8,7,6,.82))}
+.lx-in{position:relative;max-width:1240px;margin:0 auto;padding:36px 24px 40px;text-align:center}
+.lx-brand{display:inline-flex;align-items:center;gap:12px;margin:0 0 10px;font-weight:700;font-size:clamp(26px,3.4vw,40px);letter-spacing:-.02em}
+.lx-brand svg{width:1.3em;height:1.3em}
+.lx h1{margin:0;font-size:clamp(36px,6.2vw,76px);line-height:1.05;letter-spacing:-.03em;font-weight:500;color:#fff}
+.lx h1 em,.lx-card b{font-style:normal;font-weight:700;background:linear-gradient(180deg,#ffe7a8 0%,#f2c15c 45%,#c98b2b 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lx-sub{display:flex;align-items:center;gap:18px;justify-content:center;margin:18px auto 34px;max-width:980px}
+.lx-sub::before,.lx-sub::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#d9a64a)}
+.lx-sub::after{transform:scaleX(-1)}
+.lx-sub span{font-size:clamp(11px,1.3vw,15px);letter-spacing:.42em;text-transform:uppercase;color:#f3e7cf;white-space:nowrap}
+.lx-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.lx-card{position:relative;padding:8px 14px 0;display:flex;flex-direction:column;align-items:center}
+.lx-card+.lx-card::before{content:"";position:absolute;left:0;top:4%;bottom:6%;width:1px;background:linear-gradient(180deg,transparent,rgba(232,180,90,.75),transparent)}
+.lx-ico{display:grid;place-items:center;width:58px;height:58px;margin-bottom:10px;border-radius:50%;background:radial-gradient(circle,rgba(242,193,92,.22),transparent 70%)}
+.lx-ico svg,.lx-perks svg{width:40px;height:40px;fill:none;stroke:#f2c15c;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.lx-card h3{margin:0 0 8px;font-size:clamp(17px,1.9vw,26px);line-height:1.15;font-weight:600;color:#fff;letter-spacing:-.01em}
+.lx-card p{margin:0 0 14px;color:#e9e2d6;font-size:clamp(13px,1.15vw,16px);line-height:1.4;max-width:260px}
+.lx-card img{width:100%;height:auto;aspect-ratio:840/580;object-fit:cover;margin-top:auto;border-radius:10px;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
+.lx-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:28px 0 26px}
+.lx .btn.lx-gold{background:linear-gradient(180deg,#ffd77a,#e0a53a);color:#1a1307;border:0;font-weight:700}
+.lx .btn.lx-ghost{background:transparent;color:#fff;border:1px solid rgba(242,193,92,.7)}
+.lx-perks{list-style:none;margin:0 auto;padding:18px 10px;display:flex;justify-content:center;flex-wrap:wrap;max-width:1000px;border-top:1px solid rgba(232,180,90,.35);border-bottom:1px solid rgba(232,180,90,.35);background:rgba(0,0,0,.35);border-radius:6px}
+.lx-perks li{display:flex;align-items:center;gap:14px;padding:4px 34px;font-size:clamp(14px,1.5vw,20px);color:#fff}
+.lx-perks li+li{border-left:1px solid rgba(232,180,90,.6)}
+.lx-perks svg{width:34px;height:34px}
+.lx-loc{margin:16px 0 0;color:#cfc4b0;font-size:13px}
+@media (max-width:900px){.lx-grid{grid-template-columns:repeat(2,1fr);row-gap:26px}.lx-card:nth-child(3)::before{display:none}}
+@media (max-width:520px){.lx-in{padding:28px 12px 26px}.lx-grid{grid-template-columns:1fr 1fr;column-gap:10px;row-gap:22px}.lx-card{padding:4px 2px 0}.lx-card::before{display:none}.lx-ico{width:44px;height:44px;margin-bottom:6px}.lx-ico svg{width:30px;height:30px}.lx-card h3{font-size:15px}.lx-card p{font-size:12px;margin-bottom:10px}.lx-perks{flex-direction:column;gap:10px;align-items:center}.lx-perks li+li{border-left:0}.lx-sub span{letter-spacing:.22em;white-space:normal}}
+</style>
 </head>
 <body>
 
@@ -830,27 +862,52 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </header>
 
 <main id="top">
-  <div class="wrap">
-    <figure class="hero-photo">
-      <img style="object-position:50% 62%" src="images/kimagine-3d-printing.jpg" fetchpriority="high" width="2000" height="1667" alt="A 3D printer with freshly printed orange pieces: a geometric vase, a textured pot, a lattice cube and a dinosaur">
-    </figure>
-  </div>
-  <div class="wrap hero">
-    <div>
-      <p class="mono" style="color:var(--filament);margin:0 0 14px">3D printing studio · Leeds, UK</p>
-      <h1>If you can imagine it, <em>we can print it.</em></h1>
-    </div>
-    <div>
-      <p class="lead">From a one-off personalised gift to architectural models and working industrial parts, Kimagine turns your idea, file or even your child's drawing into a real object.</p>
-      <div class="cta">
-        <a class="btn" href="/quote">Send us your idea</a>
-        <a class="btn alt" href="#shop">Shop Christmas gifts</a>
+  <section class="lx" aria-label="Kimagine 3D modelling and printing">
+    <div class="lx-in">
+      <p class="lx-brand">
+        <svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="20" width="24" height="4" rx="1" fill="#fff"/><rect x="7" y="15" width="16" height="4" rx="1" fill="#2340E6"/><rect x="11" y="10" width="8" height="4" rx="1" fill="#FF5A36"/><rect x="13.5" y="3" width="3" height="6" rx="1" fill="#fff"/></svg>
+        Kimagine
+      </p>
+      <h1>Turn Your <em>Ideas</em> into <em>Reality</em></h1>
+      <p class="lx-sub"><span>Custom 3D modelling &amp; printing services</span></p>
+      <div class="lx-grid">
+      <article class="lx-card">
+        <span class="lx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.8-.5-1.2-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.6 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7.2" r="1.2"/><circle cx="14.5" cy="7.2" r="1.2"/><circle cx="17" cy="11" r="1.2"/></svg></span>
+        <h3>Kids' Paintings<br><b>to 3D Models</b></h3>
+        <p>Bring your child's imagination to life in 3D</p>
+        <img src="images/hero-kids-drawing.jpg" width="840" height="580" loading="eager" decoding="async" alt="A child's drawing of a rocket next to the same rocket as a 3D printed model">
+      </article>
+      <article class="lx-card">
+        <span class="lx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M4.6 4.6l1.9 1.9M17.5 17.5l1.9 1.9M2.5 12h2.6M18.9 12h2.6M4.6 19.4l1.9-1.9M17.5 6.5l1.9-1.9"/><circle cx="12" cy="12" r="6.6"/></svg></span>
+        <h3>Industrial Parts<br><b>to 3D Models</b></h3>
+        <p>Accurate, durable and high-quality models</p>
+        <img src="images/hero-industrial-part.jpg" width="840" height="580" loading="eager" decoding="async" alt="A metal gear next to a 3D printed replacement gear">
+      </article>
+      <article class="lx-card">
+        <span class="lx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h9v17M14 9h5v12M3 21h18"/><path d="M8 7h1M11 7h0M8 10h1M11 10h0M8 13h1M11 13h0M8 16h1M11 16h0M17 12h0M17 15h0M17 18h0" stroke-linecap="round" stroke-width="2"/></svg></span>
+        <h3>Buildings<br><b>to 3D Models</b></h3>
+        <p>Visualise and create architectural models</p>
+        <img src="images/hero-building-model.jpg" width="840" height="580" loading="eager" decoding="async" alt="A modern house next to a white 3D printed architectural model of it">
+      </article>
+      <article class="lx-card">
+        <span class="lx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3Z"/></svg></span>
+        <h3>Anything You Imagine<br><b>to a 3D Printed Model</b></h3>
+        <p>From dreams to designs, we make it real</p>
+        <img src="images/hero-anything.jpg" width="840" height="580" loading="eager" decoding="async" alt="A dragon sculpture next to a 3D printed dragon model">
+      </article>
       </div>
-      <div class="spec mono" aria-label="Files we accept">
-        <span>STL</span><span>OBJ</span><span>3MF</span><span>STEP</span><span>IFC / Revit</span><span>Sketch or photo</span>
+      <div class="lx-cta">
+        <a class="btn lx-gold" href="/quote">Send us your idea</a>
+        <a class="btn lx-ghost" href="#shop">Shop Christmas gifts</a>
       </div>
+      <ul class="lx-perks">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l3 6-9 12L3 9l3-6Z"/><path d="M3 9h18M9 3l3 18 3-18"/></svg>Exceptional Quality</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>Fast Turnaround</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8.5a3.5 3.5 0 1 0 0 7c2.5 0 3.5-2 5-3.5s2.5-3.5 5-3.5a3.5 3.5 0 1 1 0 7c-2.5 0-3.5-2-5-3.5S9.5 8.5 7 8.5Z"/></svg>Endless Possibilities</li>
+      </ul>
+      <p class="lx-loc">3D printing studio in Leeds, UK · We accept STL, OBJ, 3MF, STEP, IFC / Revit, or just a sketch or photo</p>
     </div>
-  </div>
+  </section>
 
   <section id="range">
     <div class="wrap">
